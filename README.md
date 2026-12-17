@@ -2,6 +2,10 @@
 
 Trò chơi đá cầu đường phố 2D, chơi một mình, hai người một máy hoặc trực tuyến tối đa 4 người.
 
+**Chơi ngay:** https://bluesese-bot.github.io/cau-pho/ · Trailer: https://bluesese-bot.github.io/cau-pho/trailer/
+
+> Bản trên GitHub Pages chơi được Cốt truyện, Đấu nhanh và 2 người một máy. Chế độ Trực tuyến cần chạy `node server.js` trên một máy chủ Node.
+
 ## Chạy trò chơi
 
 Cần Node.js 16 trở lên. Không phải cài thêm gói nào.
