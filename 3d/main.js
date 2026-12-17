@@ -125,9 +125,9 @@ function buildGround() {
       g.fillStyle = 'rgba(255,220,190,0.08)'; g.fillRect(x + 2, y + 2, bw - 4, 4);
     }
     for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(30,15,10,${RNG() * 0.18})`; g.beginPath(); g.arc(RNG() * w, RNG() * h, 2 + RNG() * 10, 0, TAU); g.fill(); }
-  }, [9, 4]);
-  const ground = mesh(new THREE.PlaneGeometry(36, 16), new THREE.MeshStandardMaterial({ map: brick, roughness: 0.9 }), false, world);
-  ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -1); ground.castShadow = false;
+  }, [15, 12]);
+  const ground = mesh(new THREE.PlaneGeometry(60, 48), new THREE.MeshStandardMaterial({ map: brick, roughness: 0.9 }), false, world);
+  ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, 18); ground.castShadow = false;
   // vạch sân
   const lineM = new THREE.MeshStandardMaterial({ color: 0xfff4dc, roughness: 0.7 });
   const L = WX(C.LEFT), R = WX(C.RIGHT), Z0 = -1.5, Z1 = 1.5, lw = 0.06;
