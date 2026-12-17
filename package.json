@@ -1,0 +1,14 @@
+{
+  "name": "cau-pho",
+  "version": "1.0.0",
+  "description": "Cầu Phố — trò chơi đá cầu đường phố nhiều người chơi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

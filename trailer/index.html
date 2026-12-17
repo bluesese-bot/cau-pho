@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="Trailer giới thiệu game đá cầu đường phố Cầu Phố: Mùa hè ngõ Gạch">
+<title>Cầu Phố · Trailer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#0c0810;color:#fff6e6;font-family:'Be Vietnam Pro',sans-serif}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  canvas{width:min(96vw,calc((100vh - 90px)*16/9));aspect-ratio:16/9;background:#000;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+  .bar{display:flex;gap:12px;align-items:center}
+  button,a.b{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;border:none;border-radius:12px;padding:8px 22px 4px;cursor:pointer;background:#ffd34d;color:#1d1420;box-shadow:0 4px 0 #b8860b;text-decoration:none}
+  button.sec{background:#2b2033;color:#fff6e6;box-shadow:0 4px 0 #000}
+  #status{opacity:.75;font-size:14px;min-width:180px}
+</style>
+</head>
+<body>
+<canvas id="cv" width="1280" height="720"></canvas>
+<div class="bar">
+  <button id="play">▶ Xem trailer</button>
+  <button id="exp" class="sec">Xuất MP4</button>
+  <a id="dl" class="b" hidden>Tải video</a>
+  <span id="status">Đang tải phông chữ...</span>
+</div>
+<script src="../js/sim.js"></script>
+<script src="../js/art.js"></script>
+<script src="mp4.js"></script>
+<script src="trailer.js"></script>
+</body>
+</html>
