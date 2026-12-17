@@ -224,7 +224,7 @@ function handle(c, txt) {
       }
       break;
     case 'in':
-      if (typeof m.i === 'string' && m.i.length === 5) { const b = m.i; c.input = { l: b[0] === '1' ? 1 : 0, r: b[1] === '1' ? 1 : 0, j: b[2] === '1' ? 1 : 0, k: b[3] === '1' ? 1 : 0, s: b[4] === '1' ? 1 : 0 }; }
+      if (typeof m.i === 'string' && m.i.length >= 5) { const b = m.i; c.input = { d: b[5] === '1' ? 1 : 0, l: b[0] === '1' ? 1 : 0, r: b[1] === '1' ? 1 : 0, j: b[2] === '1' ? 1 : 0, k: b[3] === '1' ? 1 : 0, s: b[4] === '1' ? 1 : 0 }; }
       break;
   }
 }

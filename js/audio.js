@@ -41,6 +41,7 @@ const S = {
   smash() { tone(120, 0.16, 'sine', 0.7, 45); noise(0.12, 1800, 0.8, 0.5); noise(0.25, 5000, 0.5, 0.15, 'highpass'); },
   header() { tone(220, 0.07, 'triangle', 0.4, 120); noise(0.04, 1200, 1, 0.2); },
   swing() { noise(0.1, 900, 1.5, 0.06, 'bandpass', 0, 2600); },
+  dash() { noise(0.16, 700, 1.2, 0.16, 'bandpass', 0, 2200); tone(200, 0.08, 'sine', 0.06, 340); },
   jump() { tone(260, 0.08, 'sine', 0.08, 420); },
   land() { noise(0.05, 300, 1, 0.12, 'lowpass'); },
   net() { noise(0.18, 600, 3, 0.25); tone(90, 0.12, 'sine', 0.2); },

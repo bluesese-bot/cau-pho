@@ -40,7 +40,7 @@ function unlocked() {
 }
 
 // ================= ĐIỀU KHIỂN =================
-const keys = {}, touchK = { l: 0, r: 0, j: 0, k: 0, s: 0 };
+const keys = {}, touchK = { l: 0, r: 0, j: 0, k: 0, s: 0, d: 0 };
 const BLOCK = ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Slash', 'Period'];
 addEventListener('keydown', e => {
   if (e.target && e.target.tagName === 'INPUT') { if (e.code === 'Enter') e.target.dispatchEvent(new Event('enter')); return; }
@@ -60,17 +60,17 @@ function pad(i) {
   const gps = navigator.getGamepads ? navigator.getGamepads() : [];
   const gp = gps && gps[i]; if (!gp) return null;
   const b = n => (gp.buttons[n] && gp.buttons[n].pressed ? 1 : 0), ax = gp.axes[0] || 0;
-  return { l: ax < -0.4 || b(14) ? 1 : 0, r: ax > 0.4 || b(15) ? 1 : 0, j: b(0) || b(12) ? 1 : 0, k: b(2) || b(1) ? 1 : 0, s: b(3) || b(5) || b(7) ? 1 : 0, start: b(9) };
+  return { l: ax < -0.4 || b(14) ? 1 : 0, r: ax > 0.4 || b(15) ? 1 : 0, j: b(0) || b(12) ? 1 : 0, k: b(2) || b(1) ? 1 : 0, s: b(3) || b(5) || b(7) ? 1 : 0, d: b(4) || b(6) ? 1 : 0, start: b(9) };
 }
 function readInput(who, solo) {
   let i;
   if (who === 'p1') {
-    i = { l: any('KeyA'), r: any('KeyD'), j: any('KeyW'), k: any('KeyF', 'Space', 'KeyJ'), s: any('KeyG', 'KeyK') };
-    if (solo) { i.l |= any('ArrowLeft'); i.r |= any('ArrowRight'); i.j |= any('ArrowUp'); i.k |= any('KeyX', 'Period', 'Numpad1'); i.s |= any('KeyC', 'Slash', 'Numpad2'); }
+    i = { l: any('KeyA'), r: any('KeyD'), j: any('KeyW'), k: any('KeyF', 'Space', 'KeyJ'), s: any('KeyG', 'KeyK'), d: any('ShiftLeft', 'KeyL', 'KeyS') };
+    if (solo) { i.l |= any('ArrowLeft'); i.r |= any('ArrowRight'); i.j |= any('ArrowUp'); i.k |= any('KeyX', 'Period', 'Numpad1'); i.s |= any('KeyC', 'Slash', 'Numpad2'); i.d |= any('ShiftRight', 'KeyZ', 'Numpad3'); }
     for (const k in touchK) i[k] |= touchK[k];
     const p = pad(0); if (p) for (const k in i) i[k] |= p[k];
   } else {
-    i = { l: any('ArrowLeft'), r: any('ArrowRight'), j: any('ArrowUp'), k: any('Period', 'Numpad1', 'NumpadEnter'), s: any('Slash', 'Numpad2') };
+    i = { l: any('ArrowLeft'), r: any('ArrowRight'), j: any('ArrowUp'), k: any('Period', 'Numpad1', 'NumpadEnter'), s: any('Slash', 'Numpad2'), d: any('ShiftRight', 'Comma', 'Numpad3') };
     const p = pad(1); if (p) for (const k in i) i[k] |= p[k];
   }
   return i;
@@ -389,6 +389,7 @@ function handleEvents(evs) {
       case 'header': if (!quiet) AUD.S.header(); ART.burst(M.ps, b.x, sy(b.y), '#fff', 5, 120, 2.5); break;
       case 'swing': if (!quiet) AUD.S.swing(); break;
       case 'jump': if (!quiet) AUD.S.jump(); break;
+      case 'dash': if (!quiet) AUD.S.dash(); if (p) { ART.burst(M.ps, p.x - e.dir * 20, GY - 6, 'rgba(230,210,180,0.75)', 7, 110, 3.5, -30); ART.particle(M.ps, { type: 'ring', x: p.x, y: GY - 60, vx: 0, vy: 0, life: 0.22, max: 0.22, col: 'rgba(255,255,255,0.6)', s: 26 }); } break;
       case 'land': if (!quiet) AUD.S.land(); if (p) ART.burst(M.ps, p.x, GY, 'rgba(230,210,180,0.7)', 4, 60, 3, -40); break;
       case 'net': if (!quiet) AUD.S.net(); M.netShake = 1; break;
       case 'whistle': if (!quiet) AUD.S.whistle(); break;
@@ -712,7 +713,7 @@ function onSnap(d, evs) {
 }
 function updateOnline(dt) {
   // gửi phím
-  const me = readInput('p1', true), str = [me.l, me.r, me.j, me.k, me.s].join('');
+  const me = readInput('p1', true), str = [me.l, me.r, me.j, me.k, me.s, me.d].join('');
   tapped.clear(); net.inT -= dt; net.pingT -= dt;
   if (str !== net.lastIn || net.inT <= 0) { netSend({ t: 'in', i: str }); net.lastIn = str; net.inT = 0.25; }
   if (net.pingT <= 0) { netSend({ t: 'ping', c: performance.now() }); net.pingT = 2; }

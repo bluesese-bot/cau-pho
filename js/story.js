@@ -17,7 +17,7 @@ const CHAPTERS = [
       ['tung', 'angry', 'Ê, thằng nhóc! Sân này từ nay của bọn Hàng Đồng. Ông già bán rồi còn gì.'],
       ['minh', 'focus', 'Chưa ai bán cả. Muốn lấy sân thì thắng tôi một trận đã.'],
       ['tung', 'happy', 'Haha, được! Đến 7 điểm. Thua thì cút về nhà.'],
-      ['bay', 'idle', 'Nhớ lời ông: A/D chạy, W nhảy, J đá. Giữ phím về phía lưới khi đá để đưa cầu sâu, giữ phím lùi lại để tâng cầu lên. Đầy thanh vàng thì bấm K tung tuyệt chiêu.'],
+      ['bay', 'idle', 'Nhớ lời ông: A/D chạy, W nhảy, J đá. Giữ phím về phía lưới khi đá để đưa cầu sâu, giữ phím lùi lại để tâng cầu lên. Đầy thanh vàng thì bấm K tung tuyệt chiêu. Cầu rơi xa quá thì bấm Shift hoặc gõ đúp phím chạy để lướt tới.'],
     ],
     match: { mode: '1v1', me: ['minh'], foe: ['tung'], diff: 0, target: 7 },
     win: [

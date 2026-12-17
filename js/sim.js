@@ -6,7 +6,8 @@
 const C = {
   W: 1280, LEFT: 70, RIGHT: 1210, NET_X: 640, NET_H: 152, NET_HALF: 5,
   G: 1350, DRAG: 0.0017, PG: 2100, CR: 9, MAX_TOUCH: 3, DT: 1 / 60,
-  RUN: 330, JUMP: 640,
+  RUN: 350, JUMP: 640,
+  DASH_T: 0.2, DASH_MUL: 2.5, DASH_CD: 0.6, TAP_GAP: 0.24,
 };
 
 // Nhân vật: chỉ số nhân với giá trị gốc. sp = mã tuyệt chiêu.
@@ -49,14 +50,14 @@ const DIFF = {
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-const Z = { l: 0, r: 0, j: 0, k: 0, s: 0 };
+const Z = { l: 0, r: 0, j: 0, k: 0, s: 0, d: 0 };
 
 function newPlayer(cfg, i) {
   const ch = CHARS[cfg.char] ? cfg.char : 'minh';
   return {
     i, team: cfg.team, char: ch, name: cfg.name || CHARS[ch].name,
     x: 0, y: 0, vx: 0, vy: 0, face: cfg.team === 0 ? 1 : -1, ground: true,
-    kickT: 0, kickCd: 0, kickAir: false, kickDone: false, kickSp: false, kickDir: 0, kBuf: 0, kBufSp: 0,
+    kickT: 0, kickCd: 0, kickAir: false, kickDone: false, kickSp: false, kickDir: 0, kBuf: 0, kBufSp: 0, dashT: 0, dashCd: 0, dashDir: 0, tapL: 0, tapR: 0,
     meter: 0, stun: 0, touchCd: 0, run: 0, celebrate: 0, sad: 0, headT: 0, role: 0,
     prev: { j: 0, k: 0, s: 0 }, cur: { ...Z, kE: 0, sE: 0, jE: 0 },
     ai: cfg.ai ? { diff: clamp(cfg.diff == null ? 1 : cfg.diff, 0, 3), think: 0, plan: null, err: 0, errFor: -2, serveT: 1 } : null,
@@ -100,7 +101,7 @@ function setupServe(s) {
   const t = s.serveTeam, tp = teamOf(s, t), srv = tp[s.serveIdx[t] % tp.length];
   for (const p of s.players) {
     p.x = homeX(s, p); p.y = 0; p.vx = p.vy = 0; p.ground = true;
-    p.kickT = 0; p.kBuf = 0; p.stun = 0; p.celebrate = 0; p.sad = 0; p.headT = 0;
+    p.kickT = 0; p.kBuf = 0; p.dashT = 0; p.dashCd = 0; p.stun = 0; p.celebrate = 0; p.sad = 0; p.headT = 0;
     if (p.ai) { p.ai.plan = null; p.ai.think = 0; }
   }
   srv.x = t === 0 ? C.LEFT + 60 : C.RIGHT - 60;
@@ -201,7 +202,15 @@ function movePlayers(s, inputs, dt, frozen) {
     const ch = CHARS[p.char];
     p.cur = { l: inp.l, r: inp.r, j: inp.j, k: inp.k, s: inp.s,
       kE: inp.k && !p.prev.k ? 1 : 0, sE: inp.s && !p.prev.s ? 1 : 0, jE: inp.j && !p.prev.j ? 1 : 0 };
-    p.prev = { j: inp.j, k: inp.k, s: inp.s };
+    // lướt: bấm phím lướt, hoặc gõ đúp A/D (chỉ người chơi, AI không gõ đúp)
+    let dashReq = 0;
+    if (!p.ai) {
+      if (inp.l && !p.prev.l) { if (p.tapL > 0) dashReq = -1; p.tapL = C.TAP_GAP; }
+      if (inp.r && !p.prev.r) { if (p.tapR > 0) dashReq = 1; p.tapR = C.TAP_GAP; }
+      if (inp.d && !p.prev.d) dashReq = (inp.r ? 1 : 0) - (inp.l ? 1 : 0) || p.face;
+    }
+    p.tapL -= dt; p.tapR -= dt; p.dashCd -= dt;
+    p.prev = { j: inp.j, k: inp.k, s: inp.s, l: inp.l, r: inp.r, d: inp.d };
     if (p.stun > 0) { p.stun -= dt; p.cur = { ...Z, kE: 0, sE: 0, jE: 0 }; }
     if (p.celebrate > 0) p.celebrate -= dt;
     if (p.sad > 0) p.sad -= dt;
@@ -211,7 +220,12 @@ function movePlayers(s, inputs, dt, frozen) {
     const spd = C.RUN * ch.spd;
     // tăng tốc nhanh, đổi hướng còn gắt hơn để cảm giác bám tay
     const turning = mv !== 0 && p.vx * mv < 0;
-    p.vx += (mv * spd - p.vx) * Math.min(1, dt * (turning ? 26 : mv ? 18 : 14));
+    if (dashReq && p.dashCd <= 0 && !frozen && !isServer && p.stun <= 0) {
+      p.dashT = C.DASH_T; p.dashCd = C.DASH_CD; p.dashDir = dashReq;
+      s.events.push({ k: 'dash', p: p.i, dir: dashReq });
+    }
+    if (p.dashT > 0 && !frozen) { p.dashT -= dt; p.vx = p.dashDir * spd * C.DASH_MUL * (0.55 + 0.45 * Math.min(1, p.dashT / C.DASH_T * 2)); }
+    else p.vx += (mv * spd - p.vx) * Math.min(1, dt * (turning ? 26 : mv ? 18 : 14));
     if (!frozen && !isServer && p.cur.j && p.ground) {
       p.vy = C.JUMP * ch.jump; p.ground = false; s.events.push({ k: 'jump', p: p.i });
     }
@@ -316,7 +330,7 @@ function kicks(s) {
   for (const p of s.players) {
     if (p.kickT <= 0.04 || p.kickDone || p.touchCd > 0) continue;
     const f = foot(p), dx = b.x - f.x, dy = b.y - f.y, d2 = dx * dx + dy * dy;
-    const reach = p.ai ? f.r : f.r * 1.2; // người chơi được nới vùng chạm, phần nới thêm luôn tính là chạm mép
+    const reach = (p.ai ? f.r : f.r * 1.2) * (p.dashCd > C.DASH_CD - 0.4 ? 1.18 : 1); // người chơi được nới vùng chạm, phần nới thêm luôn tính là chạm mép
     if (d2 < reach * reach) {
       p.kickDone = true; p.touchCd = 0.16;
       if (!registerTouch(s, p, 'kick')) return;
