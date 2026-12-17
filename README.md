@@ -2,7 +2,7 @@
 
 Trò chơi đá cầu đường phố 2D, chơi một mình, hai người một máy hoặc trực tuyến tối đa 4 người.
 
-**Chơi ngay:** https://bluesese-bot.github.io/cau-pho/ · Trailer: https://bluesese-bot.github.io/cau-pho/trailer/
+**Chơi ngay:** https://bluesese-bot.github.io/cau-pho/ · Trailer: https://bluesese-bot.github.io/cau-pho/trailer/ · **Bản thử 3D:** https://bluesese-bot.github.io/cau-pho/3d/
 
 > Bản trên GitHub Pages chơi được Cốt truyện, Đấu nhanh và 2 người một máy. Chế độ Trực tuyến cần chạy `node server.js` trên một máy chủ Node.
 
@@ -59,3 +59,7 @@ Máy chủ giữ quyền quyết định (server-authoritative): người chơi 
   - **Xuất MP4**: kết xuất lại từng khung hình (khoảng 1 phút) rồi hiện nút tải video
 - Trailer dùng chính lõi mô phỏng, AI và hình vẽ của game. Các pha bóng là AI đá thật, được tìm theo hạt giống ngẫu nhiên cố định nên lần xuất nào cũng ra cùng một video.
 - `trailer/trailer.js`: kịch bản cảnh, nhạc nền và hiệu ứng âm thanh tổng hợp. `trailer/mp4.js`: bộ đóng gói MP4 tự viết, không cần ffmpeg.
+
+## Bản thử 2.5D (Three.js)
+
+Thư mục `3d/` là bản sao độc lập: `3d/js/sim.js` và `3d/js/audio.js` chép từ bản 2D (luật chơi, AI, lướt giữ nguyên), còn `3d/main.js` dựng lại toàn bộ hình ảnh bằng Three.js (tải từ CDN jsDelivr): ngõ phố nhà ống, nhân vật chibi viền nét, vệt cầu, hạt hiệu ứng, bloom, camera bám cầu. Có tuỳ chọn đồ hoạ Cao/Thấp. Chưa có cốt truyện và chơi trực tuyến.
